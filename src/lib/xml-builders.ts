@@ -49,34 +49,6 @@ ${entries}
 `;
 }
 
-export function buildSitemapIndexXml(sitemapNames: readonly string[]): string {
-  const base = nexusSite.base_url.replace(/\/$/, '');
-  const updated = nexusSite.data_updated_at;
-  const rows = sitemapNames
-    .map(
-      (name) => `  <sitemap>
-    <loc>${escapeXml(`${base}/${name}`)}</loc>
-    <lastmod>${escapeXml(updated)}</lastmod>
-  </sitemap>`,
-    )
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${rows}
-</sitemapindex>
-`;
-}
-
-export const SUB_SITEMAP_FILES = [
-  'sitemap-0.xml',
-  'sitemap-main.xml',
-  'sitemap-reviews.xml',
-  'sitemap-compare.xml',
-  'sitemap-topics.xml',
-  'sitemap-guides.xml',
-] as const;
-
 export function getMainSitemapRecords(): UrlXmlRecord[] {
   const base = nexusSite.base_url.replace(/\/$/, '');
   const updated = nexusSite.data_updated_at;
