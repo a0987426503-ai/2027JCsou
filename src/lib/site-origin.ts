@@ -2,10 +2,10 @@ import fs from 'node:fs';
 
 /**
  * 2027机场搜 单处站点域名配置变量：
- * 正式域名已切换为 `https://2027wendingjichang.click`，全站 Sitemap、RSS、Canonical 与 IndexNow 自动同步；
+ * 正式域名已切换为 `https://2027jichangsou.top`，全站 Sitemap、RSS、Canonical 与 IndexNow 自动同步；
  * 如需临时覆盖可通过环境变量 `SITE_URL` / `SITE_DOMAIN` 注入。
  */
-export const NEXUS_SITE_ORIGIN = 'https://2027wendingjichang.click';
+export const NEXUS_SITE_ORIGIN = 'https://2027jichangsou.top';
 
 export function normalizeOriginUrl(raw: string | undefined | null): string | null {
   if (typeof raw !== 'string') return null;

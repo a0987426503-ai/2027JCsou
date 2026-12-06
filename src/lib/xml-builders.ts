@@ -69,6 +69,7 @@ ${rows}
 }
 
 export const SUB_SITEMAP_FILES = [
+  'sitemap-0.xml',
   'sitemap-main.xml',
   'sitemap-reviews.xml',
   'sitemap-compare.xml',
@@ -162,5 +163,15 @@ export function getGuideSitemapRecords(): UrlXmlRecord[] {
       changefreq: 'monthly',
       priority: '0.8',
     })),
+  ];
+}
+
+export function getAllSitemapRecords(): UrlXmlRecord[] {
+  return [
+    ...getMainSitemapRecords(),
+    ...getReviewSitemapRecords(),
+    ...getCompareSitemapRecords(),
+    ...getTopicSitemapRecords(),
+    ...getGuideSitemapRecords(),
   ];
 }
