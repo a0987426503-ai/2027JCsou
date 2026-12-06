@@ -1,0 +1,89 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import { nexusSite } from '../../lib/nexus-data.ts';
+
+const pageTitle = `站内参数与文章检索 - ${nexusSite.site_name}`;
+const pageDescription = `检索 ${nexusSite.site_name} 收录的品牌名称、优惠码、传输协议、场景专题与 18 篇技术干货文章。`;
+---
+
+<NexusConsoleLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/search/"
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '站内检索' },
+  ]}
+>
+  <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
+    <h1 class="text-2xl font-extrabold text-[#111827]">站内参数与百科检索</h1>
+    <p class="mt-1.5 text-xs text-[#6B7280]">
+      支持输入品牌名、优惠码（如 HQ66）、协议（VLESS / Trojan）或客户端名称即时检索。
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <input
+        id="nx-search-input"
+        type="search"
+        placeholder="输入关键词，例如：环球梯、IEPL、VLESS、小火箭..."
+        class="min-w-[240px] flex-1 rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] px-4 py-2.5 text-sm text-[#111827] focus:border-[#4C1D95] focus:outline-none"
+      />
+    </div>
+  </section>
+
+  <section id="nx-search-results" class="grid gap-3 md:grid-cols-2"></section>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('nx-search-input');
+      const box = document.getElementById('nx-search-results');
+      let cache = [];
+
+      function render(q) {
+        if (!box) return;
+        const kw = (q || '').trim().toLowerCase();
+        const hits = kw
+          ? cache.filter(
+              (item) =>
+                item.title.toLowerCase().includes(kw) ||
+                item.keywords.toLowerCase().includes(kw) ||
+                item.summary.toLowerCase().includes(kw),
+            )
+          : cache.slice(0, 12);
+
+        if (hits.length === 0) {
+          box.innerHTML =
+            '<div class="col-span-full rounded-2xl border border-[#D8DEE9] bg-white p-5 text-xs text-[#6B7280]">未找到匹配条目，请尝试更换关键词（如 VLESS、年付、Clash）。</div>';
+          return;
+        }
+
+        box.innerHTML = hits
+          .map(
+            (item) => `
+              <a href="${item.url}" class="rounded-2xl border border-[#D8DEE9] bg-white p-4 transition-colors hover:border-[#4C1D95]">
+                <span class="inline-block rounded bg-[#F5F3FF] px-2 py-0.5 text-[10px] font-bold text-[#4C1D95] whitespace-nowrap">${item.type}</span>
+                <div class="mt-2 text-sm font-extrabold text-[#111827]">${item.title}</div>
+                <p class="mt-1 text-xs text-[#6B7280]">${item.summary}</p>
+              </a>
+            `,
+          )
+          .join('');
+      }
+
+      fetch('/search-index.json')
+        .then((r) => r.json())
+        .then((data) => {
+          cache = Array.isArray(data) ? data : [];
+          const params = new URLSearchParams(window.location.search);
+          const initQ = params.get('q') || '';
+          if (input && initQ) input.value = initQ;
+          render(initQ);
+        })
+        .catch(() => {});
+
+      if (input) {
+        input.addEventListener('input', (e) => render(e.target.value));
+      }
+    })();
+  </script>
+</NexusConsoleLayout>

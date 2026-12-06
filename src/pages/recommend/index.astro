@@ -1,0 +1,63 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import TopAnchorCard from '../../components/TopAnchorCard.astro';
+import ComplianceBanner from '../../components/ComplianceBanner.astro';
+import { nexusSite, topicDefinitions } from '../../lib/nexus-data.ts';
+
+const pageTitle = '2027 场景选型专题总览：8 大预算、协议与周期专题合集';
+const pageDescription = `${nexusSite.default_year} 机场推荐场景专题导航：按 20 元内月付、120 元内年付、不限时流量包、IEPL 专线、大流量高配、Trojan 协议、老牌稳健及备用组合精准筛选。`;
+---
+
+<NexusConsoleLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/recommend/"
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '8 大选型专题' },
+  ]}
+>
+  <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
+    <span class="rounded-full bg-[#4C1D95] px-3 py-1 text-xs font-bold text-white whitespace-nowrap">
+      八大场景精准分流 · 动态筛选
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#111827] sm:text-3xl">
+      {pageTitle}
+    </h1>
+    <p class="mt-2 text-sm text-[#374151]">
+      按个人预算上限、月流量规模、协议兼容与容灾备线目标直达对应专题队列。
+    </p>
+  </section>
+
+  <TopAnchorCard />
+
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {topicDefinitions.map((topic, idx) => (
+      <a
+        href={`/recommend/${topic.slug}/`}
+        class="flex flex-col justify-between rounded-2xl border border-[#D8DEE9] bg-white p-5 transition-colors hover:border-[#4C1D95] hover:bg-[#F5F3FF]/40"
+      >
+        <div>
+          <span class="rounded-md bg-[#ECFEFF] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0891B2] whitespace-nowrap">
+            专题 0{idx + 1}
+          </span>
+          <h2 class="mt-2.5 text-sm font-extrabold text-[#111827]">
+            {topic.title}
+          </h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
+            {topic.summary}
+          </p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {topic.target_keywords.map((kw) => (
+            <span class="rounded bg-[#F5F6F8] px-2 py-0.5 text-[10px] font-semibold text-[#4C1D95] whitespace-nowrap">
+              {kw}
+            </span>
+          ))}
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <ComplianceBanner />
+</NexusConsoleLayout>

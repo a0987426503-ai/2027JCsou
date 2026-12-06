@@ -1,0 +1,23 @@
+---
+import { nexusSite } from '../lib/nexus-data.ts';
+---
+
+<aside
+  aria-label={nexusSite.nexus_meta.disclosure_title}
+  class="rounded-2xl border border-[#D8DEE9] bg-[#ECEFF4]/70 p-4 text-xs text-[#374151] sm:p-5"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#4C1D95] px-2.5 py-0.5 text-[11px] font-bold text-white whitespace-nowrap">
+      {nexusSite.nexus_meta.disclosure_title}
+    </span>
+    <span class="font-mono text-[11px] text-[#6B7280] whitespace-nowrap">
+      口径日期：{nexusSite.data_updated_at}
+    </span>
+  </div>
+  <p class="mt-2.5 leading-relaxed">
+    {nexusSite.disclosure.neutrality_statement}
+  </p>
+  <p class="mt-1.5 leading-relaxed text-[#111827]">
+    <strong>合作披露：</strong>{nexusSite.disclosure.affiliate_disclosure}
+  </p>
+</aside>

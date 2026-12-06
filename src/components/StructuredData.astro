@@ -1,0 +1,38 @@
+---
+import { nexusSite } from '../lib/nexus-data.ts';
+import type { CrumbLink, SchemaObject } from '../types/nexus.ts';
+
+interface Props {
+  breadcrumbs?: CrumbLink[];
+  schemas?: SchemaObject[];
+  pageUrl: string;
+}
+
+const { breadcrumbs = [], schemas = [], pageUrl } = Astro.props;
+const baseUrl = nexusSite.base_url.replace(/\/$/, '');
+
+const graphSchemas: SchemaObject[] = [...schemas];
+
+if (breadcrumbs.length > 0) {
+  graphSchemas.unshift({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.href ? `${baseUrl}${item.href}` : pageUrl,
+    })),
+  });
+}
+
+const normalizedSchemas = graphSchemas.map((schema) =>
+  '@context' in schema ? schema : { '@context': 'https://schema.org', ...schema },
+);
+---
+
+{
+  normalizedSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

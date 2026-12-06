@@ -1,0 +1,84 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import GuideArticleShell from '../../components/GuideArticleShell.astro';
+import {
+  clientArticles,
+  guidePosts,
+  issueArticles,
+  nexusSite,
+} from '../../lib/nexus-data.ts';
+import type { JumpAnchor } from '../../types/nexus.ts';
+
+export function getStaticPaths() {
+  return issueArticles.map((iss) => ({
+    params: { slug: iss.slug },
+    props: { iss },
+  }));
+}
+
+const { iss } = Astro.props;
+const baseUrl = nexusSite.base_url.replace(/\/$/, '');
+
+const jumpAnchors: JumpAnchor[] = [
+  ...iss.sections.map((s, idx) => ({ id: `sec-${idx + 1}`, text: `第${idx + 1}节` })),
+  { id: 'sec-steps', text: '排查步骤' },
+  { id: 'sec-faq', text: '常见问答' },
+];
+
+const relatedItems = [
+  ...issueArticles
+    .filter((other) => other.slug !== iss.slug)
+    .slice(0, 2)
+    .map((o) => ({ label: o.title, href: `/issues/${o.slug}/`, tag: '排障' })),
+  ...clientArticles.slice(0, 2).map((c) => ({
+    label: c.title,
+    href: `/clients/${c.slug}/`,
+    tag: '客户端',
+  })),
+  ...guidePosts.slice(0, 2).map((g) => ({
+    label: g.title,
+    href: `/guides/${g.slug}/`,
+    tag: '指南',
+  })),
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: iss.title,
+    description: iss.summary,
+    datePublished: iss.updated_at,
+    dateModified: iss.updated_at,
+    author: { '@type': 'Organization', name: nexusSite.site_name },
+    mainEntityOfPage: `${baseUrl}/issues/${iss.slug}/`,
+  },
+];
+---
+
+<NexusConsoleLayout
+  title={iss.title}
+  description={iss.summary}
+  canonicalPath={`/issues/${iss.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '故障排查', href: '/issues/' },
+    { name: iss.symptom },
+  ]}
+  jumpAnchors={jumpAnchors}
+  schemas={schemas}
+>
+  <GuideArticleShell
+    badge={`故障排查 · ${iss.symptom}`}
+    title={iss.title}
+    summary={iss.summary}
+    updatedAt={iss.updated_at}
+    targetKeywords={iss.target_keywords}
+    sections={iss.sections}
+    steps={iss.steps}
+    faqs={iss.faqs}
+    contextKeyword={iss.target_keywords[0] ?? '故障排查'}
+    relatedItems={relatedItems}
+  />
+</NexusConsoleLayout>

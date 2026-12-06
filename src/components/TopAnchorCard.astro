@@ -1,0 +1,98 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import { evaluationById, nexusSite } from '../lib/nexus-data.ts';
+import { formatUnitCost, formatYuan } from '../lib/scoring-engine.ts';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const anchorEval = evaluationById.get('huanqiuti');
+if (!anchorEval) {
+  throw new Error('TopAnchorCard: huanqiuti missing from catalog');
+}
+const { brand, primary_monthly_plan, lowest_monthly_equiv_plan, lowest_per_gb, spec_score } =
+  anchorEval;
+---
+
+<section
+  aria-label={nexusSite.nexus_meta.anchor_heading}
+  class="rounded-2xl bg-gradient-to-br from-[#3B0764] via-[#4C1D95] to-[#1E1B4B] p-5 text-white shadow-sm"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#0891B2] px-2.5 py-0.5 text-[11px] font-bold text-white whitespace-nowrap">
+      #1 全站基准首选
+    </span>
+    <span class="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#E0F2FE] whitespace-nowrap">
+      指数 {spec_score.total}/{spec_score.max_total}
+    </span>
+  </div>
+
+  <div class="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+    <h2 class="text-xl font-extrabold tracking-tight text-white">
+      <a href={`/reviews/${brand.slug}/`} class="hover:underline underline-offset-4 whitespace-nowrap">
+        {brand.name}
+      </a>
+    </h2>
+    <span class="font-mono text-xs text-[#C4B5FD] whitespace-nowrap">
+      {brand.launched_year} 年上线 · {brand.line_type_raw} · {brand.protocols_raw}
+    </span>
+  </div>
+
+  <p class="mt-2 text-xs leading-relaxed text-[#EDE9FE]">
+    {brand.positive_summary}
+  </p>
+
+  <div class={`mt-4 grid gap-2.5 ${compact ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
+    <div class="rounded-xl border border-white/15 bg-white/10 px-3 py-2">
+      <div class="text-[11px] text-[#DDD6FE] whitespace-nowrap">入门月付</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-white whitespace-nowrap">
+        {primary_monthly_plan
+          ? `${formatYuan(primary_monthly_plan.price)}/${primary_monthly_plan.data_gb}GB`
+          : '以官网为准'}
+      </div>
+    </div>
+    <div class="rounded-xl border border-white/15 bg-white/10 px-3 py-2">
+      <div class="text-[11px] text-[#DDD6FE] whitespace-nowrap">年付特惠</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-[#67E8F9] whitespace-nowrap">
+        {lowest_monthly_equiv_plan
+          ? `${lowest_monthly_equiv_plan.price}元/年`
+          : '灵活周期'}
+      </div>
+    </div>
+    <div class="rounded-xl border border-white/15 bg-white/10 px-3 py-2">
+      <div class="text-[11px] text-[#DDD6FE] whitespace-nowrap">最低单价</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-white whitespace-nowrap">
+        {formatUnitCost(lowest_per_gb)}
+      </div>
+    </div>
+    <div class="rounded-xl border border-white/15 bg-white/10 px-3 py-2">
+      <div class="text-[11px] text-[#DDD6FE] whitespace-nowrap">专属优惠码</div>
+      <div class="mt-0.5 flex items-center gap-1.5">
+        <code class="font-mono text-sm font-bold text-[#FDE68A] whitespace-nowrap">
+          {brand.promo_code ?? '官网直享'}
+        </code>
+        {brand.promo_code && (
+          <button
+            type="button"
+            data-copy-code={brand.promo_code}
+            class="cursor-pointer rounded bg-white/20 px-1.5 py-0.5 text-[10px] font-semibold text-white whitespace-nowrap hover:bg-white/30"
+          >
+            复制
+          </button>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+    <AffiliateLink brand={brand} tone="rose" />
+    <a
+      href={`/reviews/${brand.slug}/`}
+      class="inline-flex shrink-0 items-center rounded-xl border border-white/30 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-white/20"
+    >
+      查看深度档案 →
+    </a>
+  </div>
+</section>

@@ -1,0 +1,139 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import ComplianceBanner from '../../components/ComplianceBanner.astro';
+import {
+  compareMatchups,
+  evaluationById,
+  nexusSite,
+} from '../../lib/nexus-data.ts';
+import { formatUnitCost, formatYuan } from '../../lib/scoring-engine.ts';
+
+export function getStaticPaths() {
+  return compareMatchups.map((pair) => ({
+    params: { pair: pair.pair_slug },
+    props: { pair },
+  }));
+}
+
+const { pair } = Astro.props;
+const rawA = evaluationById.get(pair.brand_a_id)!;
+const rawB = evaluationById.get(pair.brand_b_id)!;
+
+// 若包含环球梯，展示侧优先将环球梯放于左列基准位
+const [leftEval, rightEval] =
+  rawB.brand.id === 'huanqiuti' ? [rawB, rawA] : [rawA, rawB];
+
+const pageTitle = `${leftEval.brand.name} vs ${rightEval.brand.name}（2027 专线参数 1v1 对比）`;
+const pageDescription = `2027 年 ${leftEval.brand.name} 与 ${rightEval.brand.name} 全维度对比：对比 IEPL/BGP 架构、月付入门门槛、年付折合单价、每 GB 成本与优惠码。`;
+---
+
+<NexusConsoleLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={`/compare/${pair.pair_slug}/`}
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '1v1 对比中心', href: '/compare/' },
+    { name: `${leftEval.brand.name} vs ${rightEval.brand.name}` },
+  ]}
+>
+  <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
+    <span class="rounded-full bg-[#4C1D95] px-3 py-1 text-xs font-bold text-white whitespace-nowrap">
+      {nexusSite.default_year} 1v1 量化对比 · 客观实录
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#111827] sm:text-3xl">
+      {pageTitle}
+    </h1>
+    <p class="mt-2 text-sm text-[#374151]">
+      以下数据均同步自全站同一数据源，帮助您按月付体验成本、年付持仓单价与协议栈快速做出取舍。
+    </p>
+  </section>
+
+  <section class="grid gap-5 md:grid-cols-2">
+    {[leftEval, rightEval].map((item) => (
+      <div class={`rounded-2xl border bg-white p-5 ${item.brand.id === 'huanqiuti' ? 'border-[#4C1D95] ring-2 ring-[#4C1D95]/15' : 'border-[#D8DEE9]'}`}>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xl font-extrabold text-[#111827]">
+            <a href={`/reviews/${item.brand.slug}/`} class="hover:text-[#4C1D95]">
+              #{item.display_rank} {item.brand.name}
+            </a>
+          </h2>
+          <span class="rounded-lg bg-[#F5F3FF] px-2.5 py-1 font-mono text-xs font-bold text-[#4C1D95] whitespace-nowrap">
+            指数 {item.spec_score.total}/100
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-[#374151]">
+          {item.brand.positive_summary}
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <AffiliateLink
+            brand={item.brand}
+            tone={item.brand.id === 'huanqiuti' ? 'rose' : 'plum'}
+          />
+          <a href={`/reviews/${item.brand.slug}/`} class="text-xs font-semibold text-[#0891B2] whitespace-nowrap hover:underline">
+            查看档案 →
+          </a>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
+    <h2 class="text-lg font-extrabold text-[#111827]">核心指标逐项对照</h2>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-[#D8DEE9]">
+      <table class="w-full min-w-[600px] border-collapse text-left text-xs">
+        <thead class="bg-[#ECEFF4] text-[11px] font-bold text-[#374151]">
+          <tr>
+            <th class="px-4 py-3 whitespace-nowrap">对比维度</th>
+            <th class="px-4 py-3 whitespace-nowrap">{leftEval.brand.name} (#{leftEval.display_rank})</th>
+            <th class="px-4 py-3 whitespace-nowrap">{rightEval.brand.name} (#{rightEval.display_rank})</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#D8DEE9] bg-white">
+          <tr>
+            <td class="px-4 py-3 font-semibold text-[#374151]">稳健梯队</td>
+            <td class="px-4 py-3">{leftEval.risk.tier_label}</td>
+            <td class="px-4 py-3">{rightEval.risk.tier_label}</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-[#374151]">专线架构与协议</td>
+            <td class="px-4 py-3">{leftEval.brand.line_type_raw} · {leftEval.brand.protocols_raw}</td>
+            <td class="px-4 py-3">{rightEval.brand.line_type_raw} · {rightEval.brand.protocols_raw}</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-[#374151]">上线年份</td>
+            <td class="px-4 py-3 font-mono">{leftEval.brand.launched_year ?? '官网实时档案'}</td>
+            <td class="px-4 py-3 font-mono">{rightEval.brand.launched_year ?? '官网实时档案'}</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-[#374151]">入门月付门槛</td>
+            <td class="px-4 py-3 font-mono">{formatYuan(leftEval.primary_monthly_plan?.price ?? null)}</td>
+            <td class="px-4 py-3 font-mono">{formatYuan(rightEval.primary_monthly_plan?.price ?? null)}</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-[#374151]">年付折合月均</td>
+            <td class="px-4 py-3 font-mono text-[#0891B2]">
+              {leftEval.lowest_monthly_equiv !== null ? `${leftEval.lowest_monthly_equiv.toFixed(2)} 元/月` : '灵活周期'}
+            </td>
+            <td class="px-4 py-3 font-mono text-[#0891B2]">
+              {rightEval.lowest_monthly_equiv !== null ? `${rightEval.lowest_monthly_equiv.toFixed(2)} 元/月` : '灵活周期'}
+            </td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-[#374151]">最优单位单价</td>
+            <td class="px-4 py-3 font-mono">{formatUnitCost(leftEval.lowest_per_gb)}</td>
+            <td class="px-4 py-3 font-mono">{formatUnitCost(rightEval.lowest_per_gb)}</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-[#374151]">专属优惠码</td>
+            <td class="px-4 py-3 font-mono text-[#4C1D95]">{leftEval.brand.promo_code ?? '官网直享'}</td>
+            <td class="px-4 py-3 font-mono text-[#4C1D95]">{rightEval.brand.promo_code ?? '官网直享'}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <ComplianceBanner />
+</NexusConsoleLayout>

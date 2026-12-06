@@ -1,0 +1,49 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import { clientArticles, nexusSite } from '../../lib/nexus-data.ts';
+
+const pageTitle = `2027 梯子软件推荐与客户端配置指南（${clientArticles.length} 大核心平台）`;
+const pageDescription = `${nexusSite.default_year} 电脑梯子推荐与手机梯子推荐完整配置手册：覆盖 Clash Verge Rev、Shadowrocket 小火箭、v2rayN、sing-box、Stash 与 Quantumult X。`;
+---
+
+<NexusConsoleLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/clients/"
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '客户端指南' },
+  ]}
+>
+  <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
+    <span class="rounded-full bg-[#0891B2] px-3 py-1 text-xs font-bold text-white whitespace-nowrap">
+      纯干货技术手册 · 6 大主流客户端
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#111827] sm:text-3xl">
+      {pageTitle}
+    </h1>
+    <p class="mt-2 text-sm text-[#374151]">
+      专注协议兼容、内核选型、TUN 接管与跨端规则同步实操，帮助各平台用户发挥现代 VLESS 与 Trojan 线路性能。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {clientArticles.map((cli) => (
+      <a
+        href={`/clients/${cli.slug}/`}
+        class="flex flex-col justify-between rounded-2xl border border-[#D8DEE9] bg-white p-5 transition-colors hover:border-[#0891B2]"
+      >
+        <div>
+          <span class="rounded bg-[#ECFEFF] px-2 py-0.5 text-[11px] font-bold text-[#0891B2] whitespace-nowrap">
+            {cli.platform} · {cli.core_engine}
+          </span>
+          <h2 class="mt-2.5 text-base font-extrabold text-[#111827]">{cli.title}</h2>
+          <p class="mt-2 text-xs leading-relaxed text-[#374151]">{cli.summary}</p>
+        </div>
+        <div class="mt-4 text-xs font-bold text-[#4C1D95] whitespace-nowrap">
+          阅读完整指南 →
+        </div>
+      </a>
+    ))}
+  </section>
+</NexusConsoleLayout>

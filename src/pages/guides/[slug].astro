@@ -1,0 +1,87 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import GuideArticleShell from '../../components/GuideArticleShell.astro';
+import {
+  clientArticles,
+  guidePosts,
+  issueArticles,
+  nexusSite,
+  tutorialArticles,
+} from '../../lib/nexus-data.ts';
+import type { JumpAnchor } from '../../types/nexus.ts';
+
+export function getStaticPaths() {
+  const combined = [...guidePosts, ...tutorialArticles];
+  return combined.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const baseUrl = nexusSite.base_url.replace(/\/$/, '');
+
+const jumpAnchors: JumpAnchor[] = [
+  ...article.sections.map((s, idx) => ({ id: `sec-${idx + 1}`, text: `第${idx + 1}节` })),
+  { id: 'sec-steps', text: '实施步骤' },
+  { id: 'sec-faq', text: '常见问答' },
+];
+
+const allGuides = [...guidePosts, ...tutorialArticles];
+const relatedItems = [
+  ...allGuides
+    .filter((g) => g.slug !== article.slug)
+    .slice(0, 2)
+    .map((g) => ({ label: g.title, href: `/guides/${g.slug}/`, tag: '指南' })),
+  ...clientArticles.slice(0, 2).map((c) => ({
+    label: c.title,
+    href: `/clients/${c.slug}/`,
+    tag: '客户端',
+  })),
+  ...issueArticles.slice(0, 2).map((i) => ({
+    label: i.title,
+    href: `/issues/${i.slug}/`,
+    tag: '排障',
+  })),
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.summary,
+    datePublished: article.updated_at,
+    dateModified: article.updated_at,
+    author: { '@type': 'Organization', name: nexusSite.site_name },
+    mainEntityOfPage: `${baseUrl}/guides/${article.slug}/`,
+  },
+];
+---
+
+<NexusConsoleLayout
+  title={article.title}
+  description={article.summary}
+  canonicalPath={`/guides/${article.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '选型指南', href: '/guides/' },
+    { name: article.category },
+  ]}
+  jumpAnchors={jumpAnchors}
+  schemas={schemas}
+>
+  <GuideArticleShell
+    badge={article.category}
+    title={article.title}
+    summary={article.summary}
+    updatedAt={article.updated_at}
+    targetKeywords={article.target_keywords}
+    sections={article.sections}
+    steps={article.steps}
+    faqs={article.faqs}
+    contextKeyword={article.target_keywords[0] ?? '2027 选型'}
+    relatedItems={relatedItems}
+  />
+</NexusConsoleLayout>

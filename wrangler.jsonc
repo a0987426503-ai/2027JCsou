@@ -1,0 +1,9 @@
+{
+  "name": "2027-wendingjichang-nexus",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

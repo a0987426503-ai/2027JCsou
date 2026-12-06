@@ -1,0 +1,84 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import GuideArticleShell from '../../components/GuideArticleShell.astro';
+import {
+  clientArticles,
+  guidePosts,
+  issueArticles,
+  nexusSite,
+} from '../../lib/nexus-data.ts';
+import type { JumpAnchor } from '../../types/nexus.ts';
+
+export function getStaticPaths() {
+  return clientArticles.map((cli) => ({
+    params: { slug: cli.slug },
+    props: { cli },
+  }));
+}
+
+const { cli } = Astro.props;
+const baseUrl = nexusSite.base_url.replace(/\/$/, '');
+
+const jumpAnchors: JumpAnchor[] = [
+  ...cli.sections.map((s, idx) => ({ id: `sec-${idx + 1}`, text: `第${idx + 1}节` })),
+  { id: 'sec-steps', text: '操作步骤' },
+  { id: 'sec-faq', text: '常见问答' },
+];
+
+const relatedItems = [
+  ...clientArticles
+    .filter((other) => other.slug !== cli.slug)
+    .slice(0, 2)
+    .map((o) => ({ label: o.title, href: `/clients/${o.slug}/`, tag: '客户端' })),
+  ...guidePosts.slice(0, 2).map((g) => ({
+    label: g.title,
+    href: `/guides/${g.slug}/`,
+    tag: '指南',
+  })),
+  ...issueArticles.slice(0, 2).map((i) => ({
+    label: i.title,
+    href: `/issues/${i.slug}/`,
+    tag: '排障',
+  })),
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: cli.title,
+    description: cli.summary,
+    datePublished: cli.updated_at,
+    dateModified: cli.updated_at,
+    author: { '@type': 'Organization', name: nexusSite.site_name },
+    mainEntityOfPage: `${baseUrl}/clients/${cli.slug}/`,
+  },
+];
+---
+
+<NexusConsoleLayout
+  title={cli.title}
+  description={cli.summary}
+  canonicalPath={`/clients/${cli.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '客户端指南', href: '/clients/' },
+    { name: cli.platform },
+  ]}
+  jumpAnchors={jumpAnchors}
+  schemas={schemas}
+>
+  <GuideArticleShell
+    badge={`${cli.platform} · ${cli.core_engine}`}
+    title={cli.title}
+    summary={cli.summary}
+    updatedAt={cli.updated_at}
+    targetKeywords={cli.target_keywords}
+    sections={cli.sections}
+    steps={cli.steps}
+    faqs={cli.faqs}
+    contextKeyword={cli.target_keywords[0] ?? '客户端配置'}
+    relatedItems={relatedItems}
+  />
+</NexusConsoleLayout>

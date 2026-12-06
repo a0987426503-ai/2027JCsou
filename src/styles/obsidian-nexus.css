@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --nx-bg-canvas: #f5f6f8;
+  --nx-bg-card: #ffffff;
+  --nx-bg-mist: #eceff4;
+  --nx-border: #d8dee9;
+  --nx-border-strong: #c0cadb;
+  --nx-ink: #111827;
+  --nx-ink-sub: #374151;
+  --nx-ink-muted: #6b7280;
+  --nx-plum: #4c1d95;
+  --nx-plum-deep: #3b0764;
+  --nx-plum-soft: #f5f3ff;
+  --nx-cyan: #0891b2;
+  --nx-cyan-soft: #ecfeff;
+  --nx-rose: #e11d48;
+  --nx-rose-deep: #be123c;
+  --nx-tier-low-bg: #ecfdf5;
+  --nx-tier-low-fg: #047857;
+  --nx-tier-med-bg: #f0f9ff;
+  --nx-tier-med-fg: #0369a1;
+  --nx-tier-high-bg: #f5f3ff;
+  --nx-tier-high-fg: #6d28d9;
+}
+
+@layer base {
+  html {
+    background-color: var(--nx-bg-canvas);
+    color: var(--nx-ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI",
+      system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--nx-bg-canvas);
+    color: var(--nx-ink);
+  }
+
+  ::selection {
+    background-color: #ddd6fe;
+    color: #3b0764;
+  }
+}

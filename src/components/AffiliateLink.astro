@@ -1,0 +1,48 @@
+---
+import { brandBySlug } from '../lib/nexus-data.ts';
+import type { NexusBrandRecord } from '../types/nexus.ts';
+
+interface Props {
+  brand?: NexusBrandRecord;
+  slug?: string;
+  label?: string;
+  tone?: 'rose' | 'plum' | 'cyan' | 'outline';
+  class?: string;
+}
+
+const {
+  brand,
+  slug,
+  label,
+  tone = 'rose',
+  class: extraClass = '',
+} = Astro.props;
+
+const targetBrand = brand ?? (slug ? brandBySlug.get(slug) : undefined);
+if (!targetBrand) {
+  throw new Error(`AffiliateLink: missing valid brand or slug (${slug ?? 'undefined'}).`);
+}
+
+// 100% preserve original affiliate_url, # hash, query params, promo code, and exact casing
+const rawAffiliateUrl = targetBrand.affiliate_url;
+const buttonText = label ?? `直达 ${targetBrand.name} 官网`;
+
+const toneStyles: Record<NonNullable<Props['tone']>, string> = {
+  rose: 'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#E11D48] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#BE123C]',
+  plum: 'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#4C1D95] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#3B0764]',
+  cyan: 'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0891B2] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0E7490]',
+  outline:
+    'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#4C1D95]/30 bg-[#F5F3FF] px-3.5 py-1.5 text-xs font-bold text-[#4C1D95] transition-colors hover:border-[#4C1D95] hover:bg-[#EDE9FE]',
+};
+---
+
+<a
+  href={rawAffiliateUrl}
+  target="_blank"
+  rel="nofollow sponsored noopener noreferrer"
+  data-affiliate-brand={targetBrand.id}
+  class={`${toneStyles[tone]} ${extraClass}`.trim()}
+>
+  <span class="whitespace-nowrap">{buttonText}</span>
+  <span aria-hidden="true" class="text-[11px] opacity-90">↗</span>
+</a>

@@ -1,0 +1,58 @@
+---
+import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
+import {
+  guidePosts,
+  nexusSite,
+  tutorialArticles,
+} from '../../lib/nexus-data.ts';
+
+const allGuides = [...guidePosts, ...tutorialArticles];
+const pageTitle = `2027 机场推荐与专线选型纯干货指南（${allGuides.length} 篇深度实操）`;
+const pageDescription = `${nexusSite.default_year} 选型指南与精算手册合集：涵盖稳定专线评估框架、Mihomo 规范、跨端搭配、IEPL/IPLC 架构解析、AI 解锁分流与计费周期核算。`;
+---
+
+<NexusConsoleLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { name: '首页总览', href: '/' },
+    { name: '选型指南百科' },
+  ]}
+>
+  <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
+    <span class="rounded-full bg-[#4C1D95] px-3 py-1 text-xs font-bold text-white whitespace-nowrap">
+      纯干货方法论 · 共 {allGuides.length} 篇
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#111827] sm:text-3xl">
+      {pageTitle}
+    </h1>
+    <p class="mt-2 text-sm text-[#374151]">
+      聚焦核心技术原理与决策框架，不含品牌软广植入，帮助用户在复杂参数间快速做出理性选型。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {allGuides.map((art) => (
+      <a
+        href={`/guides/${art.slug}/`}
+        class="flex flex-col justify-between rounded-2xl border border-[#D8DEE9] bg-white p-5 transition-colors hover:border-[#4C1D95]"
+      >
+        <div>
+          <span class="rounded bg-[#F5F3FF] px-2 py-0.5 text-[11px] font-bold text-[#4C1D95] whitespace-nowrap">
+            {art.category}
+          </span>
+          <h2 class="mt-2.5 text-base font-extrabold text-[#111827]">{art.title}</h2>
+          <p class="mt-2 text-xs leading-relaxed text-[#374151]">{art.summary}</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {art.target_keywords.map((kw) => (
+            <span class="rounded bg-[#F5F6F8] px-2 py-0.5 text-[10px] font-semibold text-[#6B7280] whitespace-nowrap">
+              {kw}
+            </span>
+          ))}
+        </div>
+      </a>
+    ))}
+  </section>
+</NexusConsoleLayout>
