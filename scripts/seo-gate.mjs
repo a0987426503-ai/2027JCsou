@@ -717,7 +717,7 @@ function main() {
   }
 
   console.log('\n============================================================');
-  console.log('[SEO-GATE PASS] 站点 E（曜石云枢）2027 全量质检通过');
+  console.log('[SEO-GATE PASS] 2027机场搜 全量质检通过');
   console.log('============================================================');
   console.log(`• 目标目录路径: ${ROOT_DIR}`);
   console.log(`• 单处站点域名配置源文件: ${path.join(ROOT_DIR, 'src', 'lib', 'site-origin.ts')} (支持环境变量 SITE_URL / SITE_DOMAIN)`);

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 /**
- * 站点 E（曜石云枢）单处站点域名配置变量：
+ * 2027机场搜 单处站点域名配置变量：
  * 正式域名已切换为 `https://2027wendingjichang.click`，全站 Sitemap、RSS、Canonical 与 IndexNow 自动同步；
  * 如需临时覆盖可通过环境变量 `SITE_URL` / `SITE_DOMAIN` 注入。
  */

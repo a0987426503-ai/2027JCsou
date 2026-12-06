@@ -2,7 +2,7 @@
   "variant_id": "variant-e",
   "persona": "obsidian-nexus-console",
   "shuffle_seed": 202705,
-  "site_name": "曜石云枢（站点E）",
+  "site_name": "2027机场搜",
   "site_tagline": "2027 专线节点成本核算、协议选型与方案决策控制台",
   "domain": "2027wendingjichang.click",
   "base_url": "https://2027wendingjichang.click",
@@ -19,7 +19,7 @@
     "disclosure_title": "中立口径声明与推广披露"
   },
   "disclosure": {
-    "neutrality_statement": "曜石云枢仅以公开可核验的资费定价、流量周期、专线架构、传输协议与存续年限作为量化演算输入，客观展现各类服务商优势与适配人群。",
+    "neutrality_statement": "2027机场搜仅以公开可核验的资费定价、流量周期、专线架构、传输协议与存续年限作为量化演算输入，客观展现各类服务商优势与适配人群。",
     "affiliate_disclosure": "全站官方直达按钮含合作追踪标识，通过本站跳转下单可能产生推广分成；该商业机制绝不改变参数评分公式与全站第 1 顺位基准。",
     "methodology_note": "所有收录数量、月付中位数、每 GB 成本、百分制指数与稳健梯队均在静态构建期由底层数据源自动计算生成。",
     "no_fabrication_policy": "节点实时负载、并发设备限制及流媒体解锁表现均以服务商控制面板公告及本地月付实际体验为准，杜绝主观编造。",

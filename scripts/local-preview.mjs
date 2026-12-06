@@ -72,7 +72,7 @@ function startServer(port, shouldOpen) {
   server.listen(port, '127.0.0.1', () => {
     const url = `http://127.0.0.1:${port}/`;
     console.log('====================================================');
-    console.log('站点 E（曜石云枢）2027 全站本地预览服务已启动');
+    console.log('2027机场搜 全站本地预览服务已启动');
     console.log(`访问地址: ${url}`);
     console.log('说明: 保持窗口运行即可本地浏览全站 127 个静态页面与站内搜索。');
     console.log('====================================================');
