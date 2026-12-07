@@ -25,8 +25,10 @@ import {
 import type { JumpAnchor, TierGrade } from '../types/nexus.ts';
 
 const baseUrl = nexusSite.base_url.replace(/\/$/, '');
-const pageTitle = `2027 机场推荐控制台：${nexusSummary.total_brands} 家专线方案成本精算与选型枢纽`;
-const pageDescription = `${nexusSite.default_year} 机场推荐、稳定机场推荐、便宜机场推荐与专线机场推荐决策控制台：动态核算 ${nexusSummary.total_brands} 家服务商、${nexusSummary.total_plans} 档套餐的月付门槛、年付折合月均、每 GB 成本与三梯队稳健评级。`;
+const totalArticleCount =
+  clientArticles.length + guidePosts.length + tutorialArticles.length + issueArticles.length;
+const pageTitle = '2027 机场推荐与专线评测总榜：稳定高速、性价比方案优选';
+const pageDescription = `${nexusSite.default_year} 机场推荐、稳定机场推荐、高速机场推荐与专线机场推荐评测指南：对比 ${nexusSummary.total_brands} 家热门机场、${nexusSummary.total_plans} 档套餐的月付门槛、年付折合月均、每 GB 成本与三梯队稳健评级。`;
 
 const monthlyVals = catalogEvaluations
   .map((e) => e.primary_monthly_plan?.price ?? null)
@@ -90,11 +92,11 @@ const matcherCatalog = catalogEvaluations.map((e) => ({
 
 const jumpAnchors: JumpAnchor[] = [
   { id: 'nx-hero', text: '预算测算' },
-  { id: 'nx-catalog', text: '20家总表' },
-  { id: 'nx-top6-cards', text: '主推6家' },
+  { id: 'nx-catalog', text: '20家总览' },
+  { id: 'nx-top6-cards', text: '精选6强' },
   { id: 'nx-rank-matrix', text: '6维榜单' },
   { id: 'nx-scenarios-clients', text: '专题与客户端' },
-  { id: 'nx-knowledge-hub', text: '18篇百科' },
+  { id: 'nx-knowledge-hub', text: `${totalArticleCount}篇干货` },
   { id: 'nx-tiers-methodology-faq', text: '梯队与FAQ' },
 ];
 
@@ -109,7 +111,7 @@ const homeFaqs = [
   },
   {
     q: '便宜机场推荐与专线机场推荐能兼顾吗？',
-    a: `目前全库 ${nexusSummary.total_brands} 家中有 ${dedicatedCount} 家公开标明 IEPL/IPLC 或 BGP 专线，入门月付最低 ${formatYuan(nexusSummary.lowest_primary_monthly_price?.value ?? null)}、中位数 ${formatYuan(nexusSummary.median_primary_monthly_price)}，年付折合月均最低 ${nexusSummary.lowest_monthly_equiv ? `${nexusSummary.lowest_monthly_equiv.value.toFixed(2)} 元/月` : '以官网为准'}。建议优先选择 #1 环球梯等成熟一线品牌先月付体验。`,
+    a: `目前收录的 ${nexusSummary.total_brands} 家中有 ${dedicatedCount} 家公开标明 IEPL/IPLC 或 BGP 专线，入门月付最低 ${formatYuan(nexusSummary.lowest_primary_monthly_price?.value ?? null)}、中位数 ${formatYuan(nexusSummary.median_primary_monthly_price)}，年付折合月均最低 ${nexusSummary.lowest_monthly_equiv ? `${nexusSummary.lowest_monthly_equiv.value.toFixed(2)} 元/月` : '以官网为准'}。建议优先选择 #1 环球梯等成熟一线品牌先月付体验。`,
   },
   {
     q: '为什么所有直达官网按钮不经过站内 /go/ 中转？',
@@ -170,7 +172,7 @@ const schemas = [
           {pageTitle}
         </h1>
         <p class="mt-2.5 text-sm leading-relaxed text-[#374151]">
-          聚焦 <strong>2027 机场推荐</strong>、<strong>稳定机场推荐</strong>、<strong>便宜机场推荐</strong>与<strong>专线机场推荐</strong>核心筛选指标，将 {nexusSummary.total_brands} 家品牌与 {nexusSummary.total_plans} 档方案统一纳入动态成本与稳健度演算。
+          聚焦 <strong>2027 机场推荐</strong>、<strong>稳定机场推荐</strong>、<strong>高速机场推荐</strong>与<strong>专线机场推荐</strong>核心筛选指标，将 {nexusSummary.total_brands} 家热门品牌与 {nexusSummary.total_plans} 档方案统一纳入动态成本与稳健度演算。
         </p>
       </div>
 
@@ -178,7 +180,7 @@ const schemas = [
       <div class="mt-5 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] px-4 py-3">
           <div>
-            <div class="text-xs font-semibold text-[#374151] whitespace-nowrap">全库收录与专线占比</div>
+            <div class="text-xs font-semibold text-[#374151] whitespace-nowrap">精选收录与专线占比</div>
             <div class="text-[11px] text-[#6B7280] whitespace-nowrap">含不限时流量包 {nonExpiringCount} 家</div>
           </div>
           <div class="font-mono text-lg font-extrabold text-[#4C1D95] whitespace-nowrap tabular-nums">
@@ -307,15 +309,15 @@ const schemas = [
     </div>
   </section>
 
-  <!-- 模块 2：全库 20 家主矩阵总表前置 -->
+  <!-- 模块 2：20 家主矩阵总表前置 -->
   <section id="nx-catalog" class="scroll-mt-20 rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
     <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <span class="inline-flex rounded-full bg-[#F5F3FF] px-2.5 py-0.5 text-[11px] font-bold text-[#4C1D95] whitespace-nowrap">
-          全库实时对比矩阵 · 第 1～8 固定 + 第 9～20 种子 {nexusSite.shuffle_seed} 重排
+          精选对比矩阵 · 1～3 与 7～8 固定 + 4～6 及 9～20 种子 {nexusSite.shuffle_seed} 重排
         </span>
         <h2 class="mt-2 text-xl font-extrabold text-[#111827]">
-          一、2027 全部 {nexusSummary.total_brands} 家专线服务商总表（环球梯恒定 #1）
+          一、2027 好用专线机场推荐综合总览（环球梯稳居 #1）
         </h2>
       </div>
 
@@ -460,11 +462,11 @@ const schemas = [
           2027 一线 IEPL 基准阵列
         </span>
         <h2 class="mt-1.5 text-xl font-extrabold text-[#111827]">
-          二、重点推荐 6 家稳定专线深度卡（第 1 环球梯领衔）
+          二、2027 靠谱高速机场精选 6 强深度点评（第 1 环球梯领衔）
         </h2>
       </div>
       <a href="/providers/" class="text-xs font-bold text-[#4C1D95] whitespace-nowrap hover:underline">
-        查看全部 20 家档案 →
+        查看全部 {nexusSummary.total_brands} 家评测 →
       </a>
     </div>
 
@@ -548,7 +550,7 @@ const schemas = [
               href={`/reviews/${item.brand.slug}/`}
               class="inline-flex shrink-0 items-center rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] px-3 py-2 text-xs font-semibold text-[#111827] whitespace-nowrap hover:border-[#4C1D95]"
             >
-              评测档案
+              深度评测
             </a>
           </div>
         </article>
@@ -564,7 +566,7 @@ const schemas = [
           全维度去主观跑分校验
         </span>
         <h2 class="mt-1.5 text-xl font-extrabold text-[#111827]">
-          三、6 大核心维度榜单矩阵（全榜 #1 环球梯）
+          三、2027 稳定机场推荐 6 维实测榜单（全榜 #1 环球梯）
         </h2>
       </div>
       <a href="/ranking/" class="text-xs font-bold text-[#4C1D95] whitespace-nowrap hover:underline">
@@ -607,7 +609,7 @@ const schemas = [
   <section id="nx-scenarios-clients" class="scroll-mt-20 grid gap-5 lg:grid-cols-12">
     <div class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6 lg:col-span-7">
       <div class="flex items-center justify-between gap-2">
-        <h2 class="text-lg font-extrabold text-[#111827]">四、八大高频场景选型专题</h2>
+        <h2 class="text-lg font-extrabold text-[#111827]">四、2027 按场景挑机场推荐专题与客户端教程</h2>
         <a href="/recommend/" class="text-xs font-bold text-[#4C1D95] whitespace-nowrap hover:underline">
           全部专题 →
         </a>
@@ -665,22 +667,23 @@ const schemas = [
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
         <span class="inline-flex rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[11px] font-bold text-[#0891B2] whitespace-nowrap">
-          18 篇 2027 纯干货技术百科（零软广植入）
+          {totalArticleCount} 篇 2027 纯干货技术百科（零软广植入）
         </span>
         <h2 class="mt-1.5 text-xl font-extrabold text-[#111827]">
-          五、选型指南、排障百科与 1v1 参数对比中心
+          五、{totalArticleCount} 篇纯干货选型百科、排障指南与 1v1 横向对比
         </h2>
       </div>
       <div class="flex flex-wrap gap-2 text-xs">
-        <a href="/guides/" class="rounded-xl bg-[#4C1D95] px-3 py-1.5 font-bold text-white whitespace-nowrap hover:bg-[#3B0764]">选型指南(7)</a>
-        <a href="/issues/" class="rounded-xl bg-[#0891B2] px-3 py-1.5 font-bold text-white whitespace-nowrap hover:bg-[#0E7490]">排障手册(5)</a>
+        <a href="/guides/" class="rounded-xl bg-[#4C1D95] px-3 py-1.5 font-bold text-white whitespace-nowrap hover:bg-[#3B0764]">选型指南({guidePosts.length + tutorialArticles.length})</a>
+        <a href="/clients/" class="rounded-xl bg-[#4C1D95]/90 px-3 py-1.5 font-bold text-white whitespace-nowrap hover:bg-[#3B0764]">客户端({clientArticles.length})</a>
+        <a href="/issues/" class="rounded-xl bg-[#0891B2] px-3 py-1.5 font-bold text-white whitespace-nowrap hover:bg-[#0E7490]">排障手册({issueArticles.length})</a>
         <a href="/compare/" class="rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] px-3 py-1.5 font-bold text-[#111827] whitespace-nowrap hover:border-[#4C1D95]">1v1 对比({compareMatchups.length})</a>
       </div>
     </div>
 
     <div class="mt-4 grid gap-4 md:grid-cols-3">
       <div class="rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] p-4">
-        <h3 class="text-sm font-extrabold text-[#4C1D95]">2027 选型指南与精算教程（7 篇）</h3>
+        <h3 class="text-sm font-extrabold text-[#4C1D95]">2027 选型指南与调优教程（{guidePosts.length + tutorialArticles.length} 篇）</h3>
         <ul class="mt-3 space-y-2 text-xs">
           {[...guidePosts, ...tutorialArticles].map((art) => (
             <li>
@@ -693,7 +696,7 @@ const schemas = [
       </div>
 
       <div class="rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] p-4">
-        <h3 class="text-sm font-extrabold text-[#0891B2]">常见故障与晚高峰排障（5 篇）</h3>
+        <h3 class="text-sm font-extrabold text-[#0891B2]">常见故障与流媒体排障（{issueArticles.length} 篇）</h3>
         <ul class="mt-3 space-y-2 text-xs">
           {issueArticles.map((iss) => (
             <li>
@@ -725,11 +728,11 @@ const schemas = [
   <section id="nx-tiers-methodology-faq" class="scroll-mt-20 space-y-5">
     <div class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xl font-extrabold text-[#111827]">六、三梯队稳健矩阵与百分制模型算例</h2>
+        <h2 class="text-xl font-extrabold text-[#111827]">六、2027 专线机场三梯队稳健评级与核算示例</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/tier-list/" class="font-bold text-[#4C1D95] whitespace-nowrap hover:underline">完整梯队墙 →</a>
+          <a href="/tier-list/" class="font-bold text-[#4C1D95] whitespace-nowrap hover:underline">完整梯队评级 →</a>
           <a href="/methodology/" class="font-bold text-[#0891B2] whitespace-nowrap hover:underline">算法细节 →</a>
-          <a href="/database/" class="font-bold text-[#374151] whitespace-nowrap hover:underline">全库统计 →</a>
+          <a href="/database/" class="font-bold text-[#374151] whitespace-nowrap hover:underline">套餐价格速查 →</a>
         </div>
       </div>
 
@@ -766,10 +769,10 @@ const schemas = [
         </div>
       </div>
 
-      <!-- 可折叠全库 57 档套餐表 -->
+      <!-- 可折叠 57 档套餐表 -->
       <details class="mt-4 rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] p-4">
         <summary class="cursor-pointer text-xs font-bold text-[#111827]">
-          展开查看全库 {allPlanRows.length} 档公开套餐明细（含月均折合与每 GB 边际成本）
+          展开查看各家 {allPlanRows.length} 档公开套餐周期与每 GB 成本对照
         </summary>
         <div class="mt-3 overflow-x-auto rounded-lg border border-[#D8DEE9] bg-white">
           <table class="w-full min-w-[760px] border-collapse text-left text-xs">
@@ -883,7 +886,7 @@ const schemas = [
         if (el) el.addEventListener('change', renderMatches);
       });
 
-      // 2. 全库 20 家主矩阵筛选
+      // 2. 20 家主矩阵筛选
       const searchEl = document.getElementById('nx-tbl-search');
       const tierEl = document.getElementById('nx-tbl-tier');
       const featEl = document.getElementById('nx-tbl-feature');

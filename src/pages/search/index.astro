@@ -1,9 +1,17 @@
 ---
 import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
-import { nexusSite } from '../../lib/nexus-data.ts';
+import {
+  clientArticles,
+  guidePosts,
+  issueArticles,
+  nexusSite,
+  tutorialArticles,
+} from '../../lib/nexus-data.ts';
 
-const pageTitle = `站内参数与文章检索 - ${nexusSite.site_name}`;
-const pageDescription = `检索 ${nexusSite.site_name} 收录的品牌名称、优惠码、传输协议、场景专题与 18 篇技术干货文章。`;
+const totalArticleCount =
+  clientArticles.length + guidePosts.length + tutorialArticles.length + issueArticles.length;
+const pageTitle = `站内检索：2027 机场推荐方案与 ${totalArticleCount} 篇干货文章速查`;
+const pageDescription = `检索 ${nexusSite.site_name} 收录的品牌名称、优惠码、传输协议、场景专题与 ${totalArticleCount} 篇技术干货文章。`;
 ---
 
 <NexusConsoleLayout
@@ -17,7 +25,7 @@ const pageDescription = `检索 ${nexusSite.site_name} 收录的品牌名称、�
   ]}
 >
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
-    <h1 class="text-2xl font-extrabold text-[#111827]">站内参数与百科检索</h1>
+    <h1 class="text-2xl font-extrabold text-[#111827]">站内机场方案与干货百科检索</h1>
     <p class="mt-1.5 text-xs text-[#6B7280]">
       支持输入品牌名、优惠码（如 HQ66）、协议（VLESS / Trojan）或客户端名称即时检索。
     </p>

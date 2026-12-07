@@ -1,19 +1,37 @@
 ---
 import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
-import { nexusSite, nexusSummary } from '../../lib/nexus-data.ts';
+import {
+  clientArticles,
+  guidePosts,
+  issueArticles,
+  nexusSite,
+  nexusSummary,
+  tutorialArticles,
+} from '../../lib/nexus-data.ts';
 
-const pageTitle = `数据校对与版本更新日志（${nexusSite.default_year}）`;
-const pageDescription = `${nexusSite.site_name} 2027 全库数据基准校对记录、算法与 18 篇干货百科更新轨迹。`;
+const totalArticleCount =
+  clientArticles.length + guidePosts.length + tutorialArticles.length + issueArticles.length;
+const pageTitle = `2027 机场推荐站点更新日志与全站数据修订记录`;
+const pageDescription = `${nexusSite.site_name} 2027 排名规则升级、全站高权重抬头重塑与 ${totalArticleCount} 篇纯干货百科更新轨迹。`;
 
 const entries = [
   {
     date: nexusSite.data_updated_at,
-    version: 'v2027.1.0',
-    title: '2027机场搜全站上线与 SSOT 数据基准校对',
+    version: 'v2027.2.0',
+    title: '全站高权重抬头重塑、排名机制升级与干货百科扩充至 24 篇',
     points: [
-      `完成全部 ${nexusSummary.total_brands} 家专线服务商与 ${nexusSummary.total_plans} 档公开套餐数据建库，固定第 1～8 顺位并置顶 #1 环球梯。`,
-      `按站点专属种子 ${nexusSite.shuffle_seed} 完成第 9～20 顺位确定性排列，同步生成 6 维榜单与字母序去重 1v1 对比页。`,
-      '上线 18 篇 2027 纯干货技术文章（6 篇客户端 + 7 篇选型与精算指南 + 5 篇故障排查），并配置 Sitemap、RSS 与 IndexNow 推送。',
+      `保持 #1 环球梯、#2 大佬云、#3 云界线及 #7 极连云、#8 光速云固定顺位；第 4～6 名（神行加速/榴莲云/闪电鼠）与第 9～20 名（含光年梯）依据站点种子 ${nexusSite.shuffle_seed} 确定性重排。`,
+      `新增 Surge、Hiddify Next、安全防坑、Geosite 进阶分流、IPv6/WebRTC 防泄漏与流媒体/AI 风控排障 6 篇深度文章，全站纯干货增至 ${totalArticleCount} 篇。`,
+      '全面重塑全站 130+ 静态页面抬头、Meta 标题与栏目导航表达，确保无生硬表格术语与旧年份残留，同步保留单一 sitemap.xml 与直连推广规则。',
+    ],
+  },
+  {
+    date: nexusSite.data_updated_at,
+    version: 'v2027.1.0',
+    title: '2027机场搜全站上线与基准校对',
+    points: [
+      `完成全部 ${nexusSummary.total_brands} 家专线方案与 ${nexusSummary.total_plans} 档公开套餐数据建库，置顶 #1 环球梯。`,
+      '上线 6 维榜单、字母序去重 1v1 对比页、8 大选型专题，并配置单一 Sitemap、RSS 与 IndexNow 推送。',
     ],
   },
 ];

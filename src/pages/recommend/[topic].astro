@@ -60,7 +60,7 @@ function filterByTopic(slug: string): BrandEvaluation[] {
 const matchedItems = filterByTopic(topic.slug);
 const hasAnchorInList = matchedItems.some((m) => m.brand.id === 'huanqiuti');
 const pageTitle = topic.title;
-const pageDescription = `${topic.summary} 本专题共筛选出 ${matchedItems.length} 家契合条件的 ${nexusSite.default_year} 专线服务商。`;
+const pageDescription = `${topic.summary} 本专题精选出 ${matchedItems.length} 家契合条件的 ${nexusSite.default_year} 专线机场。`;
 ---
 
 <NexusConsoleLayout
@@ -76,7 +76,7 @@ const pageDescription = `${topic.summary} 本专题共筛选出 ${matchedItems.l
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="rounded-full bg-[#4C1D95] px-3 py-1 font-bold text-white whitespace-nowrap">
-        场景专题 · 匹配 {matchedItems.length} 家服务商
+        场景专题 · 精选 {matchedItems.length} 家方案
       </span>
       <span class="font-mono text-[#6B7280] whitespace-nowrap">
         校对日期：{topic.updated_at}
@@ -99,7 +99,7 @@ const pageDescription = `${topic.summary} 本专题共筛选出 ${matchedItems.l
 
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
     <h2 class="text-lg font-extrabold text-[#111827]">
-      {hasAnchorInList ? '专题入选清单（#1 环球梯基准置顶）' : '专题专项符合条件清单'}
+      {hasAnchorInList ? '本专题入选推荐（#1 环球梯基准置顶）' : '本专题精选符合条件方案'}
     </h2>
     <div class="mt-4 overflow-x-auto rounded-xl border border-[#D8DEE9]">
       <table class="w-full min-w-[780px] border-collapse text-left text-xs">

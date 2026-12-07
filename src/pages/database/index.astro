@@ -12,8 +12,8 @@ import {
   formatYuan,
 } from '../../lib/scoring-engine.ts';
 
-const pageTitle = `2027 专线机场参数分布统计与 ${nexusSummary.total_plans} 档套餐明细库`;
-const pageDescription = `基于 ${nexusSummary.total_brands} 家服务商与 ${nexusSummary.total_plans} 档方案动态汇总 2027 年月付中位数、专线协议分布、计费周期类型及每 GB 成本区间。`;
+const pageTitle = '2027 好用机场推荐套餐对比：主流方案价格区间与单价速查';
+const pageDescription = `动态汇总 ${nexusSite.default_year} 年 ${nexusSummary.total_brands} 家热门机场、${nexusSummary.total_plans} 档公开套餐的月付中位数、专线协议分布、计费周期类型及每 GB 成本区间。`;
 
 const allPlans = catalogEvaluations.flatMap((m) =>
   m.plans.map((p) => ({ brand: m.brand, plan: p })),
@@ -34,7 +34,7 @@ const annualTotalCount = allPlans.filter((x) => x.plan.data_period === 'annual_t
   canonicalPath="/database/"
   breadcrumbs={[
     { name: '首页总览', href: '/' },
-    { name: '套餐分布统计库' },
+    { name: '套餐价格速查' },
   ]}
 >
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
@@ -74,7 +74,7 @@ const annualTotalCount = allPlans.filter((x) => x.plan.data_period === 'annual_t
 
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
     <h2 class="text-lg font-extrabold text-[#111827]">
-      全部 {allPlans.length} 档公开套餐明细总账
+      各家主力与周期套餐对比一览（共 {allPlans.length} 档）
     </h2>
     <div class="mt-4 overflow-x-auto rounded-xl border border-[#D8DEE9]">
       <table class="w-full min-w-[780px] border-collapse text-left text-xs">

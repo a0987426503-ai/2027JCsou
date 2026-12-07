@@ -5,8 +5,8 @@ import ComplianceBanner from '../../components/ComplianceBanner.astro';
 import { catalogEvaluations, nexusSite, nexusSummary } from '../../lib/nexus-data.ts';
 import { formatYuan } from '../../lib/scoring-engine.ts';
 
-const pageTitle = `2027 专线机场三梯队稳健评级墙（${nexusSummary.total_brands} 家全样本）`;
-const pageDescription = `依据持续运营年限、IEPL/IPLC 专线架构与官方公开渠道透明度，将 ${nexusSummary.total_brands} 家品牌划分为三大稳健梯队，清晰指导月付试错与长期选型。`;
+const pageTitle = '2027 靠谱老牌机场推荐梯队榜：稳健度与线路分级指南';
+const pageDescription = `依据持续运营年限、IEPL/IPLC 专线架构与官方公开透明度，将 ${nexusSummary.total_brands} 家热门机场划分为三大稳健梯队，清晰指导月付验真与长期选型。`;
 
 const groups = [
   {
@@ -20,7 +20,7 @@ const groups = [
     tier: 'medium' as const,
     title: '第二梯队 · 新锐成长之选',
     badge: 'bg-[#F0F9FF] text-[#0369A1] border border-[#0369A1]/25',
-    summary: `${nexusSite.default_year} 年新锐上线的专线服务商，提供轻门槛月付切入方案，适合先按月实测本地线路表现。`,
+    summary: `${nexusSite.default_year} 年新锐上线的专线机场，提供轻门槛月付切入方案，适合先按月实测本地线路表现。`,
     items: catalogEvaluations.filter((e) => e.risk.tier === 'medium'),
   },
   {
@@ -39,7 +39,7 @@ const groups = [
   canonicalPath="/tier-list/"
   breadcrumbs={[
     { name: '首页总览', href: '/' },
-    { name: '三梯队稳健墙' },
+    { name: '三梯队稳健评级' },
   ]}
 >
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">

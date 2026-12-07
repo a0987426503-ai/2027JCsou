@@ -23,16 +23,25 @@ const MS_PER_DAY = 86_400_000;
 const REVIEW_CYCLE_DAYS = 180;
 export const HEAVY_TRAFFIC_THRESHOLD_GB = 200;
 export const PINNED_TOP1_ID = 'huanqiuti';
-export const LOCKED_TOP8_IDS = [
+export const FIXED_TOP3_IDS = [
   'huanqiuti',
   'dalaoyun',
   'yunjixiexian',
+] as const;
+export const SHUFFLED_MID3_IDS = [
   'shenxingjiasu',
   'liulianyuan',
   'shandianshu',
-  'guangnianti',
+] as const;
+export const FIXED_POS78_IDS = [
+  'jilian',
   'guangsuyun',
 ] as const;
+export const TOP8_ID_SET = new Set<string>([
+  ...FIXED_TOP3_IDS,
+  ...SHUFFLED_MID3_IDS,
+  ...FIXED_POS78_IDS,
+]);
 
 const TIER_TITLES: Record<TierGrade, string> = {
   low: '第一梯队（稳健优选）',
@@ -71,29 +80,47 @@ export function createSeededRng(seed: number): () => number {
   };
 }
 
+function shuffleInPlace<T>(items: T[], rand: () => number): T[] {
+  for (let i = items.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
 export function sortCatalogWithSeed(
   brands: readonly NexusBrandRecord[],
   seed: number,
 ): NexusBrandRecord[] {
-  const lockedPos = new Map<string, number>(
-    LOCKED_TOP8_IDS.map((id, idx) => [id, idx]),
+  const top3Pos = new Map<string, number>(
+    FIXED_TOP3_IDS.map((id, idx) => [id, idx]),
+  );
+  const mid3Set = new Set<string>(SHUFFLED_MID3_IDS);
+  const pos78Map = new Map<string, number>(
+    FIXED_POS78_IDS.map((id, idx) => [id, idx]),
   );
 
-  const headEight = brands
-    .filter((b) => lockedPos.has(b.id))
-    .sort((a, b) => (lockedPos.get(a.id) ?? 99) - (lockedPos.get(b.id) ?? 99));
+  const headThree = brands
+    .filter((b) => top3Pos.has(b.id))
+    .sort((a, b) => (top3Pos.get(a.id) ?? 99) - (top3Pos.get(b.id) ?? 99));
+
+  const midThree = brands
+    .filter((b) => mid3Set.has(b.id))
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const fixedSevenEight = brands
+    .filter((b) => pos78Map.has(b.id))
+    .sort((a, b) => (pos78Map.get(a.id) ?? 99) - (pos78Map.get(b.id) ?? 99));
 
   const tailRest = brands
-    .filter((b) => !lockedPos.has(b.id))
-    .sort((a, b) => a.rank - b.rank);
+    .filter((b) => !TOP8_ID_SET.has(b.id))
+    .sort((a, b) => a.id.localeCompare(b.id));
 
   const rand = createSeededRng(seed);
-  for (let i = tailRest.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rand() * (i + 1));
-    [tailRest[i], tailRest[j]] = [tailRest[j], tailRest[i]];
-  }
+  shuffleInPlace(midThree, rand);
+  shuffleInPlace(tailRest, rand);
 
-  return [...headEight, ...tailRest];
+  return [...headThree, ...midThree, ...fixedSevenEight, ...tailRest];
 }
 
 export function keepHuanqiutiFirst(
@@ -233,7 +260,7 @@ export function evaluateTierResult(
       delta: -2,
       label:
         operatingYears === null
-          ? '官网实时动态档案机制，建议查看控制面板最新公布周期'
+          ? '官网动态更新机制，建议查看控制面板最新公布周期'
           : '2027 新锐上线品牌，建议先从轻门槛月付档体验本地表现',
     });
   } else if (operatingYears === 1) {

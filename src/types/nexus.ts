@@ -210,10 +210,16 @@ export interface NexusSiteConfig {
   };
 }
 
+export interface ArticleTable {
+  headers: string[];
+  rows: string[][];
+}
+
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: ArticleTable;
 }
 
 export interface ArticleFaqItem {

@@ -59,10 +59,7 @@ export const evaluationBySlug = new Map(
 
 export const featuredEvaluations: BrandEvaluation[] = catalogEvaluations
   .filter((e) => e.brand.featured)
-  .sort(
-    (a, b) =>
-      (a.brand.featured_order ?? 999) - (b.brand.featured_order ?? 999),
-  );
+  .sort((a, b) => a.display_rank - b.display_rank);
 
 export const dimensionBoards = buildDimensionBoards(catalogEvaluations);
 export const compareMatchups = buildCompareMatchups(catalogEvaluations);

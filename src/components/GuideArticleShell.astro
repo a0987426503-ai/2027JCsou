@@ -87,6 +87,28 @@ const {
             ))}
           </ul>
         )}
+        {sec.table && sec.table.headers.length > 0 && (
+          <div class="mt-4 overflow-x-auto rounded-xl border border-[#D8DEE9]">
+            <table class="w-full min-w-[540px] border-collapse text-left text-xs">
+              <thead class="bg-[#ECEFF4] text-[11px] font-bold text-[#374151]">
+                <tr>
+                  {sec.table.headers.map((th) => (
+                    <th class="px-3 py-2.5 whitespace-nowrap">{th}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#D8DEE9] bg-white">
+                {sec.table.rows.map((row) => (
+                  <tr class="hover:bg-[#F5F6F8]">
+                    {row.map((cell) => (
+                      <td class="px-3 py-2.5 text-[#374151]">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     ))}
 

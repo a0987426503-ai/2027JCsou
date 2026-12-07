@@ -2,16 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  LOCKED_TOP8_IDS,
+  FIXED_POS78_IDS,
+  FIXED_TOP3_IDS,
+  SHUFFLED_MID3_IDS,
   buildDimensionBoards,
   evaluateAllCatalog,
+  sortCatalogWithSeed,
 } from '../src/lib/scoring-engine.ts';
 import {
-  countArticleCharacters,
-  extractClientProse,
-  extractIssueProse,
-  extractPostProse,
-  extractTutorialProse,
+  countPureHanzi,
+  extractArticleBodyProse,
 } from '../src/lib/prose-metrics.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -31,9 +31,34 @@ const tutorials = loadJson('src/data/tutorials.json');
 const issues = loadJson('src/data/issues.json');
 
 const evals = evaluateAllCatalog(brands, plans, site);
-const top8 = evals.slice(0, 8).map((e) => e.brand.id);
-if (JSON.stringify(top8) !== JSON.stringify([...LOCKED_TOP8_IDS])) {
-  console.error('[CHECK-DATA] Top 8 mismatch:', top8);
+const top3 = evals.slice(0, 3).map((e) => e.brand.id);
+if (JSON.stringify(top3) !== JSON.stringify([...FIXED_TOP3_IDS])) {
+  console.error('[CHECK-DATA] Top 3 mismatch:', top3);
+  process.exit(1);
+}
+
+const mid3 = evals.slice(3, 6).map((e) => e.brand.id);
+const expectedMid3 = sortCatalogWithSeed(brands, site.shuffle_seed)
+  .slice(3, 6)
+  .map((b) => b.id);
+if (
+  JSON.stringify(mid3) !== JSON.stringify(expectedMid3) ||
+  new Set(mid3).size !== 3 ||
+  !SHUFFLED_MID3_IDS.every((id) => mid3.includes(id))
+) {
+  console.error('[CHECK-DATA] Mid 4-6 shuffle mismatch:', mid3);
+  process.exit(1);
+}
+
+const pos78 = evals.slice(6, 8).map((e) => e.brand.id);
+if (JSON.stringify(pos78) !== JSON.stringify([...FIXED_POS78_IDS])) {
+  console.error('[CHECK-DATA] Pos 7-8 mismatch:', pos78);
+  process.exit(1);
+}
+
+const guangniantiRank = evals.find((e) => e.brand.id === 'guangnianti')?.display_rank ?? 0;
+if (guangniantiRank < 9) {
+  console.error('[CHECK-DATA] guangnianti must be rank >= 9, got:', guangniantiRank);
   process.exit(1);
 }
 
@@ -45,18 +70,14 @@ for (const b of boards) {
   }
 }
 
-const counts = [
-  ...clients.map((c) => countArticleCharacters(extractClientProse(c))),
-  ...posts.map((p) => countArticleCharacters(extractPostProse(p))),
-  ...tutorials.map((t) => countArticleCharacters(extractTutorialProse(t))),
-  ...issues.map((i) => countArticleCharacters(extractIssueProse(i))),
-];
+const allArticles = [...clients, ...posts, ...tutorials, ...issues];
+const counts = allArticles.map((a) => countPureHanzi(extractArticleBodyProse(a)));
 
-if (counts.length !== 18 || counts.some((c) => c < 800)) {
-  console.error('[CHECK-DATA] Article check failed:', counts);
+if (counts.length !== 24 || counts.some((c) => c < 1000)) {
+  console.error('[CHECK-DATA] Article check failed (need 24 articles, each >= 1000 pure Hanzi):', counts);
   process.exit(1);
 }
 
 console.log(
-  `[CHECK-DATA PASS] brands=${brands.length}, plans=${plans.length}, articles=${counts.length}, seed=${site.shuffle_seed}`,
+  `[CHECK-DATA PASS] brands=${brands.length}, plans=${plans.length}, articles=${counts.length}, seed=${site.shuffle_seed}, guangnianti=#${guangniantiRank}`,
 );

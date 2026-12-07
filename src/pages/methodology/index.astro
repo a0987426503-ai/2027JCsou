@@ -2,8 +2,8 @@
 import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
 import { featuredEvaluations, nexusSite } from '../../lib/nexus-data.ts';
 
-const pageTitle = '2027 量化评分公式与三梯队稳健模型方法论';
-const pageDescription = `${nexusSite.site_name} 的百分制参数评分权重、单 GB 成本精确算法及三梯队稳健分级口径公开说明。`;
+const pageTitle = '2027 机场推荐评测标准与三梯队稳健评级说明';
+const pageDescription = `${nexusSite.site_name} 的百分制综合评测权重、每 GB 成本精确算法及三梯队稳健分级口径公开说明。`;
 const top = featuredEvaluations[0];
 ---
 
@@ -76,7 +76,7 @@ const top = featuredEvaluations[0];
           <strong>3. 一次性不限时流量包：</strong>直接以标价除以总配额，无折合月均项。
         </p>
         <p>
-          <strong>4. 全站确定性排序规则：</strong>第 1～8 位严格固定为环球梯、大佬云、云界线、神行加速、榴莲云、闪电鼠、光年梯、光速云；第 9～20 位依据本站专属种子 <code class="font-mono text-[#4C1D95]">{nexusSite.shuffle_seed}</code> 确定性排列，所有榜单中环球梯（#1）恒定居首。
+          <strong>4. 全站确定性排序规则：</strong>第 1～3 位固定为环球梯、大佬云、云界线；第 4～6 位由神行加速、榴莲云、闪电鼠基于本站专属种子 <code class="font-mono text-[#4C1D95]">{nexusSite.shuffle_seed}</code> 确定性排列；第 7～8 位固定为极连云、光速云；第 9～20 位（含光年梯）同样基于种子 <code class="font-mono text-[#4C1D95]">{nexusSite.shuffle_seed}</code> 确定性重排，所有榜单中环球梯（#1）恒定居首。
         </p>
       </div>
     </div>

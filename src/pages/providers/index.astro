@@ -6,8 +6,8 @@ import { catalogEvaluations, nexusSite, nexusSummary } from '../../lib/nexus-dat
 import { formatUnitCost, formatYuan } from '../../lib/scoring-engine.ts';
 import type { TierGrade } from '../../types/nexus.ts';
 
-const pageTitle = `2027 全部 ${nexusSummary.total_brands} 家专线机场档案索引库`;
-const pageDescription = `完整收录 ${nexusSummary.total_brands} 家跨境服务商公开资费、专线架构、传输协议、优惠码与稳健梯队评级，支持按第 1～8 固定顺位及种子 ${nexusSite.shuffle_seed} 排列快速查阅。`;
+const pageTitle = `机场推荐 2027 精选汇总：${nexusSummary.total_brands} 家稳定高速专线机场横向对照`;
+const pageDescription = `完整汇总 ${nexusSite.default_year} 年 ${nexusSummary.total_brands} 家稳定机场推荐与专线方案的月付门槛、年付折合、传输协议、优惠码与稳健评级，1～3 名与 7～8 名固定、4～6 名及 9～20 名按种子 ${nexusSite.shuffle_seed} 确定性排列。`;
 
 const tierBadgeClass: Record<TierGrade, string> = {
   low: 'bg-[#ECFDF5] text-[#047857]',
@@ -22,13 +22,13 @@ const tierBadgeClass: Record<TierGrade, string> = {
   canonicalPath="/providers/"
   breadcrumbs={[
     { name: '首页总览', href: '/' },
-    { name: '全库服务商索引' },
+    { name: '2027 机场总览' },
   ]}
 >
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <span class="rounded-full bg-[#4C1D95] px-3 py-1 text-xs font-bold text-white whitespace-nowrap">
-        全库索引 · 1~8 固定 + 9~20 种子 {nexusSite.shuffle_seed} 重排
+        2027 机场推荐总览 · 1~3 / 7~8 固定 + 4~6 与 9~20 种子 {nexusSite.shuffle_seed} 排列
       </span>
       <span class="font-mono text-xs text-[#6B7280] whitespace-nowrap">
         基准更新：{nexusSite.data_updated_at}
@@ -38,7 +38,7 @@ const tierBadgeClass: Record<TierGrade, string> = {
       {pageTitle}
     </h1>
     <p class="mt-2 text-sm text-[#374151]">
-      点击任意品牌名称可进入 1v1 独立评测档案页核对全部套餐明细与参数指数分解；所有官网按钮均原样保留直连推广链接与参数。
+      点击任意品牌名称可进入独立深度评测页查看全部套餐周期与评分拆解；所有官网直达按钮均原样保留直连推广链接与参数。
     </p>
   </section>
 
@@ -77,7 +77,7 @@ const tierBadgeClass: Record<TierGrade, string> = {
                 </span>
               </td>
               <td class="px-3 py-3 font-mono text-[#374151] whitespace-nowrap">
-                {item.brand.launched_year ? `${item.brand.launched_year} 年` : '官网实时档案'}
+                {item.brand.launched_year ? `${item.brand.launched_year} 年` : '官网动态更新'}
               </td>
               <td class="px-3 py-3 whitespace-nowrap">
                 {item.brand.line_type_raw} · {item.brand.protocols_raw}

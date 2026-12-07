@@ -2,8 +2,8 @@
 import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
 import { compareMatchups, evaluationById, nexusSite } from '../../lib/nexus-data.ts';
 
-const pageTitle = `2027 专线机场 1v1 参数对比中心（${compareMatchups.length} 组字母序去重组合）`;
-const pageDescription = `${nexusSite.default_year} 机场推荐横向对比矩阵：按字母序严格去重生成 ${compareMatchups.length} 组一对一参数对比页，并将环球梯（#1）对决优先置顶展示。`;
+const pageTitle = `2027 专线机场推荐 1v1 对比中心：热门机场硬核横评（${compareMatchups.length} 组）`;
+const pageDescription = `${nexusSite.default_year} 机场推荐横向对比矩阵：按字母序严格去重生成 ${compareMatchups.length} 组一对一对比页，并将环球梯（#1）对决优先置顶展示。`;
 
 const hqtPairs = compareMatchups.filter(
   (p) => p.brand_a_id === 'huanqiuti' || p.brand_b_id === 'huanqiuti',
@@ -30,13 +30,13 @@ const otherPairs = compareMatchups.filter(
       {pageTitle}
     </h1>
     <p class="mt-2 text-sm text-[#374151]">
-      每组对比页均基于两家服务商的公开专线架构、月付门槛、年付折合月均、每 GB 成本与优惠码并行对照；所有 URL 严格遵守字母序 slug 唯一规范。
+      每组对比页均基于两家机场的公开专线架构、月付门槛、年付折合月均、每 GB 成本与优惠码并行对照；所有 URL 严格遵守字母序 slug 唯一规范。
     </p>
   </section>
 
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
     <h2 class="text-lg font-extrabold text-[#4C1D95]">
-      置顶基准：#1 环球梯横向对决矩阵（{hqtPairs.length} 组）
+      标杆对决：#1 环球梯 1v1 横向对比精选（{hqtPairs.length} 组）
     </h2>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {hqtPairs.map((pair) => {
@@ -59,7 +59,7 @@ const otherPairs = compareMatchups.filter(
 
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
     <h2 class="text-lg font-extrabold text-[#111827]">
-      全部热门服务商 1v1 对比（{otherPairs.length} 组）
+      热门机场 1v1 对比组合（{otherPairs.length} 组）
     </h2>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {otherPairs.map((pair) => {

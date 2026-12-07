@@ -129,7 +129,7 @@ const groups = [
     label: '首页与核心栏目',
     test: (r) => !/^\/(reviews|compare|recommend|clients|guides|issues)\/.+/.test(r),
   },
-  { label: '服务商评测档案（20 家）', test: (r) => r.startsWith('/reviews/') },
+  { label: '机场评测推荐（20 家）', test: (r) => r.startsWith('/reviews/') },
   {
     label: '1v1 对比横评（66 组）',
     test: (r) => r.startsWith('/compare/') && r !== '/compare/',
@@ -139,15 +139,15 @@ const groups = [
     test: (r) => r.startsWith('/recommend/') && r !== '/recommend/',
   },
   {
-    label: '客户端适配指南（6 篇）',
+    label: '客户端配置教程（8 篇）',
     test: (r) => r.startsWith('/clients/') && r !== '/clients/',
   },
   {
-    label: '技术指南与教程（7 篇）',
+    label: '选购攻略与进阶教程（9 篇）',
     test: (r) => r.startsWith('/guides/') && r !== '/guides/',
   },
   {
-    label: '常见故障排障（5 篇）',
+    label: '常见故障排障（7 篇）',
     test: (r) => r.startsWith('/issues/') && r !== '/issues/',
   },
 ];

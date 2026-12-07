@@ -11,7 +11,7 @@ import {
 export const GET: APIRoute = () => {
   const records = [
     ...catalogEvaluations.map((m) => ({
-      type: '品牌档案',
+      type: '机场评测',
       title: `${m.brand.name} (${m.brand.line_type_raw})`,
       url: `/reviews/${m.brand.slug}/`,
       keywords: [

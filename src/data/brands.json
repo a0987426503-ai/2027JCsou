@@ -22,10 +22,10 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
-    "positive_summary": "全站 #1 首推标杆：2024 年起稳健运行，IEPL 专线配合 VLESS 协议，兼顾 19 元 120GB 低门槛月付与 96 元/年（60GB/月）长持特惠，搭配优惠码 HQ66 省心稳妥。"
+    "positive_summary": "2027 稳定机场推荐 #1 标杆首选：自 2024 年起连续稳健运行，全线采用低延迟 IEPL 专线与现代 VLESS 传输协议，同时提供 19 元 120GB 低门槛月付与 96 元/年（60GB/月）超值年付方案，叠加专属优惠码 HQ66 兼具高速体验、晚高峰稳态与高性价比。"
   },
   {
     "id": "dalaoyun",
@@ -50,7 +50,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "提供 100GB 与 150GB 双档月付及 96 元/年特惠活动包，IEPL 专线搭配 VLESS 协议与优惠码 dly888，适合从月付平滑升级至年付主力。"
@@ -78,7 +78,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "主推 22 元 150GB 宽裕月付，叠加 96 元/年特惠方案与优惠码 yjx888，单位流量经济性突出，契合高频办公与稳定访问场景。"
@@ -106,7 +106,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "采用 IEPL 专线与 VLESS 轻量传输栈，23 元 120GB 月付搭配 96 元/年特惠档及优惠码 xs0077，资费结构直观清晰。"
@@ -134,7 +134,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "月付 24 元即享 140GB 充裕配额，并设 96 元/年（60GB/月）特惠年付与优惠码 ll88，兼具月度弹性与年度性价比。"
@@ -162,7 +162,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "22 元 120GB 月付门槛适中，配合 96 元/年特惠长持档与优惠码 sd88，整体配置均衡稳健，适合多端常驻。"
@@ -170,7 +170,7 @@
   {
     "id": "guangnianti",
     "slug": "guangnianti",
-    "rank": 7,
+    "rank": 16,
     "name": "光年梯",
     "featured": false,
     "featured_order": null,
@@ -190,7 +190,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "18 元 110GB 起步月付门槛亲民，提供 220GB 晋级月付与 89 元/年轻量年付，配合优惠码 GNT80 实现多档按需切换。"
@@ -218,7 +218,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "18 元 100GB 入门与 28 元 200GB 进阶双档齐备，另有 96 元/年（60GB/月）长持选项，契合不同梯度流量需求。"
@@ -246,7 +246,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "2024 年起稳健运行，覆盖 144GB/360GB 月付、109 元/年轻量年付及 229 元 160GB 起不限时流量包，搭配优惠码 yxr888 适应多元场景。"
@@ -274,7 +274,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "2022 年起持续运营的老牌专线服务商，采用 IEPL/BGP 多线融合架构，最高提供 800GB 月付及 189 元 130GB 起不限时包，优惠码 fv88。"
@@ -330,7 +330,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "原生兼容 VLESS 与 Trojan 双协议，覆盖 100GB/300GB 月付、99 元/年 70GB 保活包及 199 元 150GB 起不限时包，优惠码 ld888。"
@@ -358,7 +358,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "提供 89 元/年（60GB/月，折合 7.42 元/月）高性价比保活年付，同时备有 125GB/350GB 月付与 169 元 120GB 起不限时包，优惠码 tzy888。"
@@ -386,7 +386,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "采用 IPLC/BGP 专线架构，涵盖 120GB/300GB 月付、109 元/年轻量保活包及 219 元 150GB 起不限时流量包，搭配优惠码 mm88。"
@@ -414,7 +414,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "BGP 多线与专线出口加持且双协议兼容（VLESS/Trojan），提供最高 400GB 月付、119 元/年及 239 元 180GB 起不限时包，优惠码 lw888。"
@@ -422,7 +422,7 @@
   {
     "id": "jilian",
     "slug": "jilian",
-    "rank": 16,
+    "rank": 7,
     "name": "极连云",
     "featured": false,
     "featured_order": null,
@@ -442,7 +442,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "月付低至 9.9 元（60GB）起步，兼顾 100GB/200GB 进阶档位，原生支持 Trojan 协议与 IPLC/IEPL 专线，配合优惠码 ji8888 试错门槛极低。"
@@ -470,7 +470,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "2024 年起稳健运行，IPLC/IEPL 专线搭配 VLESS 协议，支持 15 元 60GB 小包月付与 96 元/年礼盒方案，优惠码 kkk333。"
@@ -498,7 +498,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "15 元 50GB 轻门槛体验起步，并设 90 元/年（70GB/月，折合 7.50 元/月）高性价比年付档与 150GB 极速月付，优惠码 sss1111。"
@@ -526,7 +526,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "2027 新锐上线，15 元 50GB 限时月付即可体验 IPLC 专线与 VLESS 协议，另有 120GB 标准月付与 98 元/年方案，优惠码 xk808。"
@@ -554,7 +554,7 @@
     "unlock_status_label": "以本地月付实测与官网公告为准",
     "single_public_source": true,
     "sources": [
-      { "label": "官方公开资费与线路清单", "updated_at": "2027-01-01" }
+      { "label": "官方公开资费与专线说明", "updated_at": "2027-01-01" }
     ],
     "data_updated_at": "2027-01-01",
     "positive_summary": "2027 新锐精选，15 元/月轻门槛即可接入 IPLC 专线与 VLESS 传输，并提供 120 元/年方案（按稳健下限 30GB 起步核算）。"

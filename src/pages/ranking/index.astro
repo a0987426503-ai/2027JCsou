@@ -11,8 +11,8 @@ import {
 } from '../../lib/nexus-data.ts';
 import type { JumpAnchor, TierGrade } from '../../types/nexus.ts';
 
-const pageTitle = `2027 机场推荐 6 维参数排行榜：${nexusSummary.total_brands} 家专线动态评测榜单`;
-const pageDescription = `${nexusSite.default_year} 机场推荐六大核心维度榜单：综合参数指数、年付折合月均、每 GB 成本、低门槛试错、大流量高配及稳健年限，全榜均将环球梯置于 #1 基准位。`;
+const pageTitle = '2027 稳定机场推荐排行榜：6 大实测维度精选榜单';
+const pageDescription = `${nexusSite.default_year} 稳定机场推荐与高速专线榜单，从综合实力、年付折合月均、流量单价、低门槛月付、大流量方案及运营年限六大维度横向排位，环球梯恒定 #1。`;
 
 const tierBadgeClass: Record<TierGrade, string> = {
   low: 'bg-[#ECFDF5] text-[#047857]',
@@ -53,7 +53,7 @@ const schemas = [
   canonicalPath="/ranking/"
   breadcrumbs={[
     { name: '首页总览', href: '/' },
-    { name: '6 维参数排行榜' },
+    { name: '6 维推荐排行榜' },
   ]}
   jumpAnchors={jumpAnchors}
   schemas={schemas}
@@ -93,9 +93,9 @@ const schemas = [
             <thead class="bg-[#ECEFF4] text-[11px] font-bold text-[#374151]">
               <tr>
                 <th class="px-3 py-2.5 whitespace-nowrap">排名</th>
-                <th class="px-3 py-2.5 whitespace-nowrap">服务商名称</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">品牌名称</th>
                 <th class="px-3 py-2.5 whitespace-nowrap">稳健梯队</th>
-                <th class="px-3 py-2.5 whitespace-nowrap">对应方案/规格</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">主力方案/线路</th>
                 <th class="px-3 py-2.5 whitespace-nowrap">核心指标值</th>
                 <th class="px-3 py-2.5 whitespace-nowrap">优惠码</th>
                 <th class="px-3 py-2.5 whitespace-nowrap">官网直达</th>

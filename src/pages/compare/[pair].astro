@@ -24,8 +24,8 @@ const rawB = evaluationById.get(pair.brand_b_id)!;
 const [leftEval, rightEval] =
   rawB.brand.id === 'huanqiuti' ? [rawB, rawA] : [rawA, rawB];
 
-const pageTitle = `${leftEval.brand.name} vs ${rightEval.brand.name}（2027 专线参数 1v1 对比）`;
-const pageDescription = `2027 年 ${leftEval.brand.name} 与 ${rightEval.brand.name} 全维度对比：对比 IEPL/BGP 架构、月付入门门槛、年付折合单价、每 GB 成本与优惠码。`;
+const pageTitle = `${leftEval.brand.name} vs ${rightEval.brand.name} 哪家好？2027 专线机场推荐 1v1 对比`;
+const pageDescription = `机场推荐 ${nexusSite.default_year} 热门对决：${leftEval.brand.name} 与 ${rightEval.brand.name} 全面对比，涵盖 IEPL/BGP 专线架构、月付入门门槛、年付折合单价、每 GB 成本与优惠码。`;
 ---
 
 <NexusConsoleLayout
@@ -72,7 +72,7 @@ const pageDescription = `2027 年 ${leftEval.brand.name} 与 ${rightEval.brand.n
             tone={item.brand.id === 'huanqiuti' ? 'rose' : 'plum'}
           />
           <a href={`/reviews/${item.brand.slug}/`} class="text-xs font-semibold text-[#0891B2] whitespace-nowrap hover:underline">
-            查看档案 →
+            查看评测 →
           </a>
         </div>
       </div>
@@ -80,7 +80,7 @@ const pageDescription = `2027 年 ${leftEval.brand.name} 与 ${rightEval.brand.n
   </section>
 
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-5 sm:p-6">
-    <h2 class="text-lg font-extrabold text-[#111827]">核心指标逐项对照</h2>
+    <h2 class="text-lg font-extrabold text-[#111827]">核心资费与线路体验逐项对比</h2>
     <div class="mt-4 overflow-x-auto rounded-xl border border-[#D8DEE9]">
       <table class="w-full min-w-[600px] border-collapse text-left text-xs">
         <thead class="bg-[#ECEFF4] text-[11px] font-bold text-[#374151]">
@@ -103,8 +103,8 @@ const pageDescription = `2027 年 ${leftEval.brand.name} 与 ${rightEval.brand.n
           </tr>
           <tr>
             <td class="px-4 py-3 font-semibold text-[#374151]">上线年份</td>
-            <td class="px-4 py-3 font-mono">{leftEval.brand.launched_year ?? '官网实时档案'}</td>
-            <td class="px-4 py-3 font-mono">{rightEval.brand.launched_year ?? '官网实时档案'}</td>
+            <td class="px-4 py-3 font-mono">{leftEval.brand.launched_year ?? '官网动态更新'}</td>
+            <td class="px-4 py-3 font-mono">{rightEval.brand.launched_year ?? '官网动态更新'}</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-semibold text-[#374151]">入门月付门槛</td>

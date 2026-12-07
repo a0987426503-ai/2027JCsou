@@ -1,10 +1,19 @@
 ---
 import NexusConsoleLayout from '../../layouts/NexusConsoleLayout.astro';
 import ComplianceBanner from '../../components/ComplianceBanner.astro';
-import { nexusSite, nexusSummary } from '../../lib/nexus-data.ts';
+import {
+  clientArticles,
+  guidePosts,
+  issueArticles,
+  nexusSite,
+  nexusSummary,
+  tutorialArticles,
+} from '../../lib/nexus-data.ts';
 
-const pageTitle = `关于 ${nexusSite.site_name}（2027 方案决策控制台）`;
-const pageDescription = `了解 ${nexusSite.site_name} 的数据采集口径、静态构建期实时计算架构、商业合作披露及安全占位域名说明。`;
+const totalArticleCount =
+  clientArticles.length + guidePosts.length + tutorialArticles.length + issueArticles.length;
+const pageTitle = `关于 ${nexusSite.site_name}：2027 稳定专线机场评测与选型指南`;
+const pageDescription = `了解 ${nexusSite.site_name} 的数据采集口径、静态构建期实时计算架构、商业合作披露及合规说明。`;
 ---
 
 <NexusConsoleLayout
@@ -18,11 +27,11 @@ const pageDescription = `了解 ${nexusSite.site_name} 的数据采集口径、�
 >
   <section class="rounded-2xl border border-[#D8DEE9] bg-white p-6 space-y-4">
     <span class="rounded-full bg-[#4C1D95] px-3 py-1 text-xs font-bold text-white whitespace-nowrap">
-      2027机场搜 · 方案控制台
+      2027机场搜 · 专线评测中心
     </span>
     <h1 class="text-2xl font-extrabold text-[#111827] sm:text-3xl">{pageTitle}</h1>
     <p class="text-sm leading-relaxed text-[#374151]">
-      {nexusSite.site_tagline}。全站共收录 {nexusSummary.total_brands} 家服务商、{nexusSummary.total_plans} 档套餐，并配备 18 篇 2027 纯干货选型、客户端配置与故障排查指南。
+      {nexusSite.site_tagline}。全站共精选 {nexusSummary.total_brands} 家热门机场、{nexusSummary.total_plans} 档套餐，并配备 {totalArticleCount} 篇 2027 纯干货选型、客户端配置与故障排查指南。
     </p>
     <div class="rounded-xl border border-[#D8DEE9] bg-[#F5F6F8] p-4 text-xs leading-relaxed text-[#374151] space-y-2">
       <p><strong>数据唯一来源（SSOT）：</strong>全站统计中位数、专线占比、每 GB 单价与 6 维榜单均在静态构建期自动推演，杜绝人工手写不一致。</p>
